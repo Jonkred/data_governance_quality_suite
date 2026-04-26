@@ -1,0 +1,16 @@
+[
+  {
+    "database": "analytics",
+    "cluster": "gold",
+    "schema": "public",
+    "table": "fct_orders",
+    "description": "Curated orders fact table with governance quality indicators"
+  },
+  {
+    "database": "analytics",
+    "cluster": "gold",
+    "schema": "public",
+    "table": "dim_customers",
+    "description": "Customer dimension with controlled PII exposure"
+  }
+]

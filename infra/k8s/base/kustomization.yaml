@@ -1,0 +1,9 @@
+resources:
+  - namespace.yaml
+  - secret.yaml
+  - api-deployment.yaml
+  - api-service.yaml
+  - ui-deployment.yaml
+  - ui-service.yaml
+  - platform-cronjob.yaml
+  - ingress.yaml

@@ -1,0 +1,22 @@
+select
+    cast(order_id as text) as order_id,
+    cast(order_date as date) as order_date,
+    cast(ship_date as date) as ship_date,
+    cast(customer_id as text) as customer_id,
+    cast(customer_name as text) as customer_name,
+    cast(customer_email as text) as customer_email,
+    cast(customer_phone as text) as customer_phone,
+    cast(segment as text) as segment,
+    cast(country as text) as country,
+    cast(city as text) as city,
+    cast(state as text) as state,
+    cast(postal_code as text) as postal_code,
+    cast(region as text) as region,
+    cast(category as text) as category,
+    cast(sub_category as text) as sub_category,
+    cast(product_name as text) as product_name,
+    cast(sales as numeric(18,2)) as sales,
+    cast(quantity as int) as quantity,
+    cast(discount as numeric(10,4)) as discount,
+    cast(profit as numeric(18,2)) as profit
+from {{ source('raw', 'raw_orders') }}

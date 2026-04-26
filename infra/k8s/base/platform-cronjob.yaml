@@ -1,0 +1,26 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: dgqs-platform-daily
+  namespace: dgqs
+spec:
+  schedule: "0 */6 * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: platform
+              image: ghcr.io/your-org/dgqs-platform:latest
+              imagePullPolicy: Always
+              envFrom:
+                - secretRef:
+                    name: dgqs-secrets
+              resources:
+                requests:
+                  cpu: "100m"
+                  memory: "256Mi"
+                limits:
+                  cpu: "500m"
+                  memory: "512Mi"

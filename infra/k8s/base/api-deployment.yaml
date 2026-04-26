@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dgqs-api
+  namespace: dgqs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dgqs-api
+  template:
+    metadata:
+      labels:
+        app: dgqs-api
+    spec:
+      containers:
+        - name: api
+          image: ghcr.io/your-org/dgqs-api:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - secretRef:
+                name: dgqs-secrets
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

@@ -1,0 +1,12 @@
+dgqs:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DGQS_DBT_HOST', 'localhost') }}"
+      user: "{{ env_var('DGQS_DBT_USER', 'governance') }}"
+      password: "{{ env_var('DGQS_DBT_PASSWORD', 'governance') }}"
+      port: "{{ env_var('DGQS_DBT_PORT', '5432') | int }}"
+      dbname: "{{ env_var('DGQS_DBT_DATABASE', 'governance') }}"
+      schema: public
+      threads: 4

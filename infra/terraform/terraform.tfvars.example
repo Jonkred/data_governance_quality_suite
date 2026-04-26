@@ -1,0 +1,6 @@
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "eastus"
+environment     = "demo"
+project_name    = "dgqs"
+aks_node_count  = 1
+aks_vm_size     = "Standard_B2s"

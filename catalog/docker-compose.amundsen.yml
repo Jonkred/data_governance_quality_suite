@@ -1,0 +1,74 @@
+services:
+  amundsen-elasticsearch:
+    image: elasticsearch:7.17.15
+    container_name: amundsen-elasticsearch
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - ES_JAVA_OPTS=-Xms512m -Xmx512m
+    ports:
+      - "9200:9200"
+
+  amundsen-neo4j:
+    image: neo4j:4.4-community
+    container_name: amundsen-neo4j
+    environment:
+      - NEO4J_AUTH=neo4j/test
+      - NEO4J_apoc_export_file_enabled=true
+      - NEO4J_apoc_import_file_enabled=true
+      - NEO4J_PLUGINS=["apoc"]
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+
+  amundsen-mysql:
+    image: mysql:8.0
+    container_name: amundsen-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=admin
+      - MYSQL_DATABASE=amundsen
+      - MYSQL_USER=amundsen
+      - MYSQL_PASSWORD=amundsen
+    ports:
+      - "3306:3306"
+
+  amundsensearch:
+    image: amundsendev/amundsen-search:4.2.0
+    container_name: amundsensearch
+    depends_on:
+      - amundsen-elasticsearch
+    environment:
+      - PROXY_ENDPOINT=0.0.0.0
+      - ELASTICSEARCH_HOST=amundsen-elasticsearch
+      - ELASTICSEARCH_PORT=9200
+    ports:
+      - "5001:5000"
+
+  amundsenmetadata:
+    image: amundsendev/amundsen-metadata:3.13.0
+    container_name: amundsenmetadata
+    depends_on:
+      - amundsen-neo4j
+    environment:
+      - PROXY_HOST=0.0.0.0
+      - PROXY_PORT=5000
+      - CREDENTIALS_PROXY_USER=neo4j
+      - CREDENTIALS_PROXY_PASSWORD=test
+      - CREDENTIALS_PROXY_CLIENT=bolt
+      - CREDENTIALS_PROXY_HOST=amundsen-neo4j
+      - CREDENTIALS_PROXY_PORT=7687
+    ports:
+      - "5002:5000"
+
+  amundsenfrontend:
+    image: amundsendev/amundsen-frontend:4.3.0
+    container_name: amundsenfrontend
+    depends_on:
+      - amundsensearch
+      - amundsenmetadata
+    environment:
+      - SEARCHSERVICE_BASE=http://amundsensearch:5000
+      - METADATASERVICE_BASE=http://amundsenmetadata:5000
+      - FRONTEND_SVC_CONFIG_MODULE_CLASS=amundsen_application.config.Config
+    ports:
+      - "5000:5000"

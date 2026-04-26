@@ -1,0 +1,8 @@
+checks for raw_orders:
+  - row_count > 0
+  - missing_count(order_id) = 0
+  - duplicate_count(order_id) = 0
+  - min(sales) >= 0
+  - failed rows:
+      name: invalid_discount
+      fail condition: discount < 0 or discount > 1

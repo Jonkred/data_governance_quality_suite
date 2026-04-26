@@ -1,0 +1,39 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: public
+    tables:
+      - name: raw_orders
+
+models:
+  - name: stg_orders
+    description: "Standardized order records from raw public e-commerce dataset."
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: customer_id
+        tests:
+          - not_null
+      - name: sales
+        tests:
+          - not_null
+  - name: dim_customers
+    description: "Customer dimension with deduplicated customer attributes."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+  - name: fct_orders
+    description: "Orders fact table with governance and quality friendly structure."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: gross_sales
+        tests:
+          - not_null
